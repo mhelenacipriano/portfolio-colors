@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ext-resource-dependency" content="https://unpkg.com/react@18.3.1/umd/react.production.min.js" data-resource-id="https://unpkg.com/react@18.3.1/umd/react.production.min.js" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" data-resource-id="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" />
+<meta name="ext-resource-dependency" content="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" data-resource-id="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" />
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#ffffff">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#ffffff"/>
+<text x="100" y="112" font-family="Georgia,serif" font-size="64" font-weight="700" fill="#000000" text-anchor="middle">MH</text>
+</svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..800&family=Helvetica+Neue:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#fff;font-family:'Helvetica Neue',Arial,system-ui,sans-serif;color:#000}
+  a{color:#000}
+  a:hover{color:#666}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-thumb{background:#ddd}
+  html{scroll-behavior:smooth}
+  @keyframes shapeMorph{
+    0%{border-radius:50%;transform:rotate(0deg) scale(1)}
+    25%{border-radius:0%;transform:rotate(90deg) scale(1.15)}
+    50%{border-radius:50% 0 50% 0;transform:rotate(180deg) scale(.9)}
+    75%{border-radius:0 50% 0 50%;transform:rotate(270deg) scale(1.1)}
+    100%{border-radius:50%;transform:rotate(360deg) scale(1)}
+  }
+  [data-hamburger]{display:none}
+  [data-mobile-menu]{display:none}
+  @media (max-width:768px){
+    [data-nav]{padding:18px 20px}
+    [data-nav-links]{display:none}
+    [data-hamburger]{display:flex}
+    [data-mobile-menu][data-open]{display:flex}
+    [data-section]{padding-left:24px!important;padding-right:24px!important}
+    [data-hero]{font-size:40px!important}
+    [data-h2]{font-size:30px!important}
+    [data-lang-row]{flex-direction:column}
+    [data-lang-row]>div{border-right:none!important;border-top:1px solid #000}
+    [data-lang-row]>div:first-child{border-top:none!important}
+    [data-two-col]{grid-template-columns:1fr!important;gap:12px!important}
+    [data-projects-grid]{grid-template-columns:1fr!important}
+    [data-shape]{width:44px!important;height:44px!important;top:20px!important;right:24px!important}
+    [data-contact-h2]{font-size:34px!important}
+  }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#fff">
+
+  <nav data-nav style="position:sticky;top:0;z-index:10;background:#fff;padding:26px 56px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;border-bottom:1px solid #000">
+    <div style="font-family:'Bodoni Moda',serif;font-size:20px;font-weight:700;letter-spacing:.02em">MARIA HELENA</div>
+    <div data-nav-links style="display:flex;gap:30px;align-items:center;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase">
+      <a href="#bio" style="color:#000;text-decoration:none" style-hover="color:#999">Bio</a>
+      <a href="#experience" style="color:#000;text-decoration:none" style-hover="color:#999">Experience</a>
+      <a href="#skills" style="color:#000;text-decoration:none" style-hover="color:#999">Skills</a>
+      <a href="#projects" style="color:#000;text-decoration:none" style-hover="color:#999">Projects</a>
+      <a href="#education" style="color:#000;text-decoration:none" style-hover="color:#999">Education</a>
+      <a href="#contact" style="color:#000;text-decoration:none" style-hover="color:#999">Contact</a>
+      <a href="uploads/resume_maria.pdf" download style="margin-left:6px;background:#000;color:#fff;padding:11px 20px;text-decoration:none;letter-spacing:.1em">RÉSUMÉ</a>
+    </div>
+    <button data-hamburger onClick="{{ toggleMenu }}" style="align-items:center;justify-content:center;width:38px;height:38px;background:transparent;border:1px solid #000;cursor:pointer;flex-direction:column;gap:5px;padding:0">
+      <span style="display:block;width:18px;height:2px;background:#000"></span>
+      <span style="display:block;width:18px;height:2px;background:#000"></span>
+    </button>
+  </nav>
+  <div data-mobile-menu data-open="{{ menuOpenAttr }}" style="flex-direction:column;padding:8px 24px 20px;border-bottom:1px solid #000;background:#fff;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;gap:0">
+    <a href="#bio" onClick="{{ closeMenu }}" style="color:#000;text-decoration:none;padding:14px 0;border-top:1px solid #eee">Bio</a>
+    <a href="#experience" onClick="{{ closeMenu }}" style="color:#000;text-decoration:none;padding:14px 0;border-top:1px solid #eee">Experience</a>
+    <a href="#skills" onClick="{{ closeMenu }}" style="color:#000;text-decoration:none;padding:14px 0;border-top:1px solid #eee">Skills</a>
+    <a href="#projects" onClick="{{ closeMenu }}" style="color:#000;text-decoration:none;padding:14px 0;border-top:1px solid #eee">Projects</a>
+    <a href="#education" onClick="{{ closeMenu }}" style="color:#000;text-decoration:none;padding:14px 0;border-top:1px solid #eee">Education</a>
+    <a href="#contact" onClick="{{ closeMenu }}" style="color:#000;text-decoration:none;padding:14px 0;border-top:1px solid #eee">Contact</a>
+    <a href="uploads/resume_maria.pdf" download style="color:#fff;background:#000;text-decoration:none;padding:14px 18px;margin-top:14px;text-align:center">RÉSUMÉ</a>
+  </div>
+
+  <section id="bio" data-section style="padding:120px 56px 100px;max-width:1180px;margin:0 auto;box-sizing:border-box;position:relative">
+    <div data-shape style="position:absolute;top:110px;right:70px;width:64px;height:64px;background:#000;animation:shapeMorph 2s ease-in-out infinite"></div>
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;color:#666;margin-bottom:24px">01 / BIO</div>
+    <h1 data-hero style="font-family:'Bodoni Moda',serif;font-size:76px;line-height:1.02;margin:0 0 34px;font-weight:600;max-width:900px;letter-spacing:-.01em">Senior Frontend<br>Developer.<br>Interfaces that don't<br>break under pressure.</h1>
+    <p style="font-size:17px;line-height:1.75;color:#333;max-width:560px;margin:0 0 36px">Shipping scalable React and TypeScript products for distributed teams. I design reusable components, wire up REST and GraphQL without drama, and write tests I actually trust. A stint on the backend (Go, Python, microservices) means I argue about API contracts from both sides of the fence.</p>
+    <div data-lang-row style="display:flex;gap:0;flex-wrap:wrap;border-top:1px solid #000;border-bottom:1px solid #000;max-width:560px">
+      <div style="flex:1;padding:16px 0;border-right:1px solid #000">
+        <div style="font-size:11px;letter-spacing:.1em;color:#999;text-transform:uppercase;margin-bottom:4px">Portuguese</div>
+        <div style="font-size:14px;font-weight:700">Native</div>
+      </div>
+      <div style="flex:1;padding:16px 20px;border-right:1px solid #000">
+        <div style="font-size:11px;letter-spacing:.1em;color:#999;text-transform:uppercase;margin-bottom:4px">English</div>
+        <div style="font-size:14px;font-weight:700">Fluent (C1)</div>
+      </div>
+      <div style="flex:1;padding:16px 20px">
+        <div style="font-size:11px;letter-spacing:.1em;color:#999;text-transform:uppercase;margin-bottom:4px">French</div>
+        <div style="font-size:14px;font-weight:700">Professional</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" data-section style="background:#000;color:#fff;padding:100px 56px;box-sizing:border-box">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;color:#999;margin-bottom:24px">02 / EXPERIENCE</div>
+      <h2 data-h2 style="font-family:'Bodoni Moda',serif;font-size:44px;margin:0 0 50px;font-weight:600">Where I've been useful</h2>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:32px 0;border-top:1px solid #333">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;color:#999;padding-top:2px">Apr 2024 – Present</div>
+          <div>
+            <div style="font-size:20px;font-weight:700">Software Engineer — GoFasti <span style="font-weight:400;color:#999;font-size:14px">(w/ PlanetBids)</span></div>
+            <ul style="margin:14px 0 0;padding-left:18px;color:#ccc;font-size:14.5px;line-height:1.8">
+              <li>Develop and maintain complex frontend features using React and TypeScript</li>
+              <li>Design reusable UI components aligned with scalable architecture patterns</li>
+              <li>Consume and display REST API data with proper error handling</li>
+              <li>Implement unit and integration tests for reliability</li>
+            </ul>
+          </div>
+        </div>
+        <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:32px 0;border-top:1px solid #333">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;color:#999;padding-top:2px">Oct 2023 – Apr 2024</div>
+          <div>
+            <div style="font-size:20px;font-weight:700">Backend Developer — Control IT</div>
+            <ul style="margin:14px 0 0;padding-left:18px;color:#ccc;font-size:14.5px;line-height:1.8">
+              <li>Developed REST APIs using Golang in a microservices architecture</li>
+              <li>Collaborated with frontend teams on API contracts and data models</li>
+              <li>Worked with Git and agile workflows (Kanban / Scrumban)</li>
+            </ul>
+          </div>
+        </div>
+        <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:32px 0;border-top:1px solid #333;border-bottom:1px solid #333">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;color:#999;padding-top:2px">May 2023 – Sep 2023</div>
+          <div>
+            <div style="font-size:20px;font-weight:700">Software Developer III — Iteris</div>
+            <ul style="margin:14px 0 0;padding-left:18px;color:#ccc;font-size:14.5px;line-height:1.8">
+              <li>Built responsive web and mobile interfaces using React and React Native</li>
+              <li>Integrated frontend applications with GraphQL and REST services</li>
+              <li>Implemented automated tests using Jest and React Testing Library</li>
+              <li>Worked in cloud-based environments using AWS services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" data-section style="padding:100px 56px;max-width:1180px;margin:0 auto;box-sizing:border-box">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;color:#666;margin-bottom:24px">03 / SKILLS</div>
+    <h2 data-h2 style="font-family:'Bodoni Moda',serif;font-size:44px;margin:0 0 44px;font-weight:600">Tools of the trade</h2>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:24px 0;border-top:1px solid #000">
+        <div style="font-size:11px;letter-spacing:.1em;color:#999;text-transform:uppercase;padding-top:4px">Frontend</div>
+        <div style="display:flex;gap:26px;flex-wrap:wrap;font-size:15px;font-weight:500">
+          <span>React</span><span>Angular</span><span>TypeScript</span><span>JavaScript (ES6+)</span><span>Hooks</span><span>Responsive UI</span>
+        </div>
+      </div>
+      <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:24px 0;border-top:1px solid #000">
+        <div style="font-size:11px;letter-spacing:.1em;color:#999;text-transform:uppercase;padding-top:4px">Backend</div>
+        <div style="display:flex;gap:26px;flex-wrap:wrap;font-size:15px;font-weight:500">
+          <span>Node.js</span><span>Python</span><span>Go</span><span>Microservices</span><span>REST APIs</span>
+        </div>
+      </div>
+      <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:24px 0;border-top:1px solid #000;border-bottom:1px solid #000">
+        <div style="font-size:11px;letter-spacing:.1em;color:#999;text-transform:uppercase;padding-top:4px">Testing &amp; tooling</div>
+        <div style="display:flex;gap:26px;flex-wrap:wrap;font-size:15px;font-weight:500">
+          <span>Jest</span><span>React Testing Library</span><span>Git / GitHub</span><span>Figma</span><span>Chrome DevTools</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" data-section style="padding:100px 56px;box-sizing:border-box;border-top:1px solid #000">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;color:#666;margin-bottom:24px">04 / PROJECTS</div>
+      <h2 data-h2 style="font-family:'Bodoni Moda',serif;font-size:44px;margin:0 0 10px;font-weight:600">Things I've shipped</h2>
+      <p style="font-size:13.5px;color:#999;margin:0 0 46px">Placeholders — swap in your real project names, screenshots and links.</p>
+      <div data-projects-grid style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#000;border:1px solid #000">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+          <a href="{{ p.link }}" style="text-decoration:none;color:#000;background:#fff;display:flex;flex-direction:column;padding:36px;transition:background .15s" style-hover="background:#f4f4f4">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;color:#999;margin-bottom:18px">{{ p.num }}</div>
+            <div style="font-family:'Bodoni Moda',serif;font-size:24px;font-weight:600;margin-bottom:10px">{{ p.name }}</div>
+            <div style="font-size:14px;color:#444;line-height:1.65;margin-bottom:20px;flex:1">{{ p.desc }}</div>
+            <div style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700">{{ p.tech }} →</div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" data-section style="padding:100px 56px;max-width:1180px;margin:0 auto;box-sizing:border-box">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;color:#666;margin-bottom:24px">05 / EDUCATION</div>
+    <h2 data-h2 style="font-family:'Bodoni Moda',serif;font-size:44px;margin:0 0 44px;font-weight:600">Paper trail</h2>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:26px 0;border-top:1px solid #000">
+        <div style="font-size:28px">01</div>
+        <div>
+          <div style="font-size:17px;font-weight:700">B.Sc. in Electrical and Electronic Engineering</div>
+          <div style="font-size:14px;color:#555;margin-top:5px">Federal University of Campina Grande</div>
+        </div>
+      </div>
+      <div data-two-col style="display:grid;grid-template-columns:190px 1fr;gap:32px;padding:26px 0;border-top:1px solid #000;border-bottom:1px solid #000">
+        <div style="font-size:28px">02</div>
+        <div>
+          <div style="font-size:17px;font-weight:700">Technologist Degree in Information Systems <span style="font-weight:400;color:#999;font-size:14px">(in progress)</span></div>
+          <div style="font-size:14px;color:#555;margin-top:5px">UNIESP Centro Universitário</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-section style="background:#000;color:#fff;padding:110px 56px 90px;box-sizing:border-box">
+    <div style="max-width:1180px;margin:0 auto">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;color:#999;margin-bottom:24px">06 / CONTACT</div>
+      <h2 data-contact-h2 style="font-family:'Bodoni Moda',serif;font-size:56px;margin:0 0 24px;font-weight:600;max-width:700px;line-height:1.05">Let's build something that doesn't 404.</h2>
+      <p style="font-size:16px;color:#aaa;max-width:480px;margin:0 0 40px">Open to senior frontend roles and interesting remote collaborations.</p>
+      <div style="display:flex;gap:0;flex-wrap:wrap;border-top:1px solid #333">
+        <a href="mailto:mariahelenatw@gmail.com" style="flex:1;min-width:220px;color:#fff;text-decoration:none;padding:22px 0;border-bottom:1px solid #333;font-size:15px;font-weight:500" style-hover="color:#999">mariahelenatw@gmail.com →</a>
+        <a href="tel:+5583996620166" style="flex:1;min-width:220px;color:#fff;text-decoration:none;padding:22px 0 22px 24px;border-bottom:1px solid #333;border-left:1px solid #333;font-size:15px;font-weight:500" style-hover="color:#999">+55 83 99662-0166 →</a>
+        <a href="https://www.linkedin.com/in/mhelenacp" style="flex:1;min-width:220px;color:#fff;text-decoration:none;padding:22px 0 22px 24px;border-bottom:1px solid #333;border-left:1px solid #333;font-size:15px;font-weight:500" style-hover="color:#999">LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1400, &quot;height&quot;: 1000}, &quot;projects&quot;: {&quot;editor&quot;: null, &quot;tsType&quot;: &quot;Array&lt;{num:string,name:string,desc:string,tech:string,link:string}&gt;&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false };
+  renderVals() {
+    const toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+    const closeMenu = () => this.setState({ menuOpen: false });
+    const menuOpenAttr = this.state.menuOpen ? true : undefined;
+    const projects = this.props.projects ?? [
+      { num: "01", name: "Placeholder Project One", desc: "Short description of what it does and the problem it solves.", tech: "React · TypeScript", link: "#" },
+      { num: "02", name: "Placeholder Project Two", desc: "Short description of what it does and the problem it solves.", tech: "Node.js · REST", link: "#" },
+      { num: "03", name: "Placeholder Project Three", desc: "Short description of what it does and the problem it solves.", tech: "Go · Microservices", link: "#" },
+      { num: "04", name: "Placeholder Project Four", desc: "Short description of what it does and the problem it solves.", tech: "Angular · GraphQL", link: "#" },
+    ];
+    return { projects, toggleMenu, closeMenu, menuOpenAttr };
+  }
+}
+</script>
+</body>
+</html>
