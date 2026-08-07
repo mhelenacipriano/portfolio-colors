@@ -1,25 +1,38 @@
-# CODING AGENTS: READ THIS FIRST
+# Maria Helena — Portfolio
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Personal portfolio site for a senior frontend developer: bio, work experience, skills,
+projects, education, and contact — built as a single-page React app matching the
+"Pastel" design (cream/ivory base, dusty rose, powder blue, plum and terracotta accents).
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Stack
 
-## What you should do — IMPORTANT
+- [Vite](https://vite.dev) + [React](https://react.dev) (JavaScript)
+- Plain CSS (design tokens + a single 768px breakpoint), no CSS framework
+- Fonts: [Fraunces](https://fonts.google.com/specimen/Fraunces) (headings) and
+  [Space Mono](https://fonts.google.com/specimen/Space+Mono) (labels/dates) via Google Fonts
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+## Getting started
 
-**Read `project/Maria Portfolio (Pastel).dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # production build → dist/
+npm run preview  # preview the production build
+npm run lint      # oxlint
+```
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+## Project structure
 
-## About the design files
+```
+src/
+  components/   # Nav, Bio, Experience, Skills, Projects, Education, Contact
+  data/         # portfolio.js — experience/skills/projects/education content
+  index.css     # design tokens, keyframes (bio "bloom" shape), responsive rules
+public/
+  resume_maria.pdf   # downloadable résumé linked from the nav
+```
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
-
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
-
-## Bundle contents
-
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Senior developer portfolio template` project files (HTML prototypes, assets, components)
+Section content (experience entries, skill tags, project cards, education) lives in
+`src/data/portfolio.js` — edit that file to update copy without touching components.
+The Projects section currently ships with 4 placeholder cards; swap in real project
+name/description/tech/link/color there.
